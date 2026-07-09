@@ -55,6 +55,15 @@ def _get_odor_var(data: DataFrameOrDataArray) -> str:
         # TODO want to check answer on columns would be consistent? ever need to
         # support odor on just index and not columns?
         names = data.index.names
+
+        # TODO warn? want to allow this? include extra bit in message if we don't find
+        # odor_var in conditional below?
+        # TODO and maybe we should fall back to this if either assertion below would
+        # fail on index.names? or why else not checking columns.names?
+        # (added this to fix a `natmix_data/analysis.py -k` failure)
+        if names == [None]:
+            names = data.columns
+
         if 'odor' in names:
             assert 'odor1' not in names, 'can not have both odor and odor1 levels'
             odor_var = 'odor'
