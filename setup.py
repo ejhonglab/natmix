@@ -21,7 +21,7 @@ except ImportError:
         # like i'm currently doing)
         #
         # https://stackoverflow.com/questions/32688688
-        'hong2p @ git+https://github.com/ejhonglab/hong2p',
+        'hong2p[all] @ git+https://github.com/ejhonglab/hong2p',
         #
         # was trying to adapt Anfernee's answer from:
         # https://stackoverflow.com/questions/35668295
