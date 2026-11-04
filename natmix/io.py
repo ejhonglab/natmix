@@ -190,7 +190,7 @@ def load_remy_corr(path: Path, drop_repeats_beyond: Optional[int] = 3,
         # TODO should i implement this by just the different wrt yaml, or should i
         # actually enumerate panel odors (+ concentrations?) (from something in
         # natmix.olf?)
-        import ipdb; ipdb.set_trace()
+        breakpoint()
 
     # TODO should this be dropping based just on the name? or also concentration?
     # i'm not sure i currently have the names enumerated WITH concentrations anywhere
@@ -199,7 +199,7 @@ def load_remy_corr(path: Path, drop_repeats_beyond: Optional[int] = 3,
     if drop_nonpanel_odors:
 
         name_order = panel2name_order[panel]
-        import ipdb; ipdb.set_trace()
+        breakpoint()
 
         # TODO TODO did i even need to do this? can't i just compare the indices to each
         # other? ig i do need to just get name(s) one way or another...
@@ -222,14 +222,14 @@ def load_remy_corr(path: Path, drop_repeats_beyond: Optional[int] = 3,
         # TODO to handle mixtures (i.e. where odor2 is not all 'solvent'), would
         # probably want to get the set of names at each trial, and compare those between
         # loading-from-YAML and calculating-from-Remy's-odor-strings sources
-        import ipdb; ipdb.set_trace()
+        breakpoint()
 
     # TODO TODO TODO probably drop non-recognized odors / pad to full set of panel
     # odors, maybe filling in NaN for data in places where remy just e.g. changed the
     # name of the odor ('kiwi' -> 'kiwi_no_etoh', since she forgot to add the ethanol).
 
     if drop_repeats_beyond is not None:
-        import ipdb; ipdb.set_trace()
+        breakpoint()
 
     # TODO TODO TODO also drop all but 3 repeats of an odor (or don't, controllable via
     # kwarg) (+ allow picking either first 3, last 3, or averaging all, via kwarg)
@@ -285,7 +285,7 @@ def load_corr_dataarray(path: Pathlike) -> xr.DataArray:
     c1 = load_remy_corr(path1)
     c2 = load_remy_corr(path2)
 
-    import ipdb; ipdb.set_trace()
+    breakpoint()
     '''
     return data
 

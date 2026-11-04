@@ -1,0 +1,47 @@
+[build-system]
+# 75.3.4 should be max setuptools that python 3.8 supports
+requires = ["setuptools >= 75.3.4"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["natmix"]
+
+[project]
+name = "natmix"
+version = "0.0.0"
+requires-python = ">= 3.8"
+dependencies = [
+    # Name only (no `@ git+https://github.com/ejhonglab/hong2p`), so an existing (e.g.
+    # editable) hong2p install is used, rather than replaced with a copy from git. hong2p
+    # is not on PyPI, so it must be installed first, or in the same pip command (see
+    # README).
+    "hong2p[all]",
+    "numpy",
+    "pandas",
+    "xarray",
+    "matplotlib",
+    "seaborn",
+]
+authors = [
+  {name = "Tom O'Connell", email = "toconnel@caltech.edu"},
+]
+# old (table) form, since newer SPDX string form requires setuptools >= 77 (python >= 3.9)
+license = {text = "GPLv3"}
+readme = "README.md"
+
+[project.optional-dependencies]
+dev = [
+    # TODO delete. not even configured, right?
+    #"pre-commit",
+    "pytest",
+    "ipdb",
+
+    "sphinx",
+    "sphinx-rtd-theme",
+    "sphinxcontrib-apidoc",
+    "sphinx-prompt",
+    "sphinx-autodoc-typehints",
+]
+
+[project.urls]
+Repository = "https://github.com/ejhonglab/natmix"

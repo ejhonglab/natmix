@@ -131,7 +131,7 @@ def plot_corr(corr: xr.DataArray, panel: Optional[str] = None, *, title='',
             print(traceback.format_exc())
             print()
             print('END ERROR IN PLOT_CORR')
-            import ipdb; ipdb.set_trace()
+            breakpoint()
         #'''
 
     if len(corr) == 0:
@@ -289,7 +289,7 @@ def plot_activation_strength(df: pd.DataFrame, *, activation_col: str ='mean_dff
         if palette is None:
             # TODO TODO TODO implement (share 'hls' str usage w/ get_fly_id_palette?
             # anything else?)
-            import ipdb; ipdb.set_trace()
+            breakpoint()
 
         # TODO delete?
         #shared_facet_kws['hue'] = hue
@@ -479,7 +479,7 @@ def plot_activation_strength(df: pd.DataFrame, *, activation_col: str ='mean_dff
             '_checks=True'
         )
         plt.show()
-        import ipdb; ipdb.set_trace()
+        breakpoint()
     #
 
     # TODO this work? (yes, but need to update how plotting is done so it shows
